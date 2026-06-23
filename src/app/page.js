@@ -6,7 +6,7 @@ import { QuotesContext } from "./QuotesContext";
 
 const QuoteText = ({ children }) => {
   return (
-    <p className="text-2xl font-bold text-slate-800 italic mb-4">
+    <p className="text-2xl font-serif font-medium text-slate-800 italic mb-4 text-center leading-relaxed">
       "{children}"
     </p>
   );
@@ -26,41 +26,74 @@ export default function Home() {
 
   const currentQuote = quotes[quoteIndex];
 
-  if (!currentQuote) return <div className="p-10">Quote not found...</div>;
+  if (!currentQuote) {
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <div className="alert alert-error max-w-md shadow-lg">
+          <span>No words found...</span>
+        </div>
+      </div>
+    );
+  }
 
   const { quote, author, likedBy } = currentQuote;
 
   return (
-    <main className="min-h-[calc(100vh-64px)] flex items-center justify-center bg-slate-200">
-      <section className="bg-slate-50/50 rounded-md p-10 flex flex-col shadow-lg max-w-lg w-full mx-4">
-        <div className="flex gap-3 self-end items-center mb-6">
-          <Button
-            variant={"icon"}
-            onClick={handleUnlikeQuote}
-            title="Beğeniyi Geri Al"
-          >
-            👎
-          </Button>
+    <main className="min-h-[calc(100vh-64px)] flex items-center justify-center bg-slate-200 p-4">
+      
+      
+      <section className="card w-full max-w-lg bg-white shadow-2xl border border-slate-100 rounded-2xl">
+        <div className="card-body p-8 flex flex-col justify-between">
+          
+          
+          <div className="flex justify-between items-center mb-6">
+            <span className="badge badge-primary badge-outline font-semibold gap-1">
+              ✨ Word of the day
+            </span>
+            
+            <div className="flex items-center gap-2 bg-slate-100 rounded-full px-3 py-1 shadow-sm">
+              <button 
+                className="btn btn-circle btn-xs btn-ghost hover:bg-red-100"
+                onClick={handleUnlikeQuote}
+                title="Undo Like"
+              >
+                👎
+              </button>
 
-          <span className="font-bold text-xl text-slate-700 min-w-[20px] text-center">
-            {likedBy || 0}
-          </span>
+              <span className="font-bold text-md text-slate-700 min-w-[20px] text-center">
+                {likedBy || 0}
+              </span>
 
-          <Button variant={"icon"} onClick={handleLikeQuote} title="Beğen">
-            ❤️
-          </Button>
-        </div>
+              <button 
+                className="btn btn-circle btn-xs btn-ghost hover:bg-green-100"
+                onClick={handleLikeQuote}
+                title="Like"
+              >
+                ❤️
+              </button>
+            </div>
+          </div>
 
-        <QuoteText>{quote}</QuoteText>
+          
+          <div className="my-4">
+            <QuoteText>{quote}</QuoteText>
+            <div className="flex justify-end mt-2">
+              <span className="text-sm font-semibold text-slate-500 tracking-wider">
+                — {author || "Bilinmiyor"}
+              </span>
+            </div>
+          </div>
 
-        <span className="text-md font-semibold text-slate-600 self-end">
-          — {author}
-        </span>
+          
+          <div className="card-actions mt-8">
+            <button 
+              className="btn btn-primary btn-block shadow-md text-white tracking-wide normal-case"
+              onClick={handleQuoteIndexUpdate}
+            >
+              Next Quote ➜
+            </button>
+          </div>
 
-        <div className="mt-8 flex flex-col">
-          <Button variant={"primary"} onClick={handleQuoteIndexUpdate}>
-            Next Quote
-          </Button>
         </div>
       </section>
     </main>

@@ -35,12 +35,15 @@ export function QuotesContextProvider({ children }) {
     );
   }
 
-  function handleUnlikeQuote() {
+  function handleUnlikeQuote(quoteText) {
     setQuotes((prevQuotes) =>
       prevQuotes.map((quote, index) => {
-        if (index === quoteIndex) {
-          const currentLikes = Number(quote.likedBy) || 0;
+        const isTargetQuote = quoteText
+          ? quote.quote === quoteText
+          : index === quoteIndex;
 
+        if (isTargetQuote) {
+          const currentLikes = Number(quote.likedBy) || 0;
           return { ...quote, likedBy: Math.max(0, currentLikes - 1) };
         }
         return quote;
