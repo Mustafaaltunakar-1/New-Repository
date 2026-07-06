@@ -1,4 +1,12 @@
-export function Button({ variant, onClick, children }) {
+import { ReactNode, MouseEventHandler } from "react";
+
+interface ButtonProps {
+  variant?: "primary" | "secondary" | "icon";
+  onClick?: MouseEventHandler<HTMLButtonElement>;
+  children: ReactNode;
+}
+
+export function Button({ variant, onClick, children }: ButtonProps) {
   let buttonStyles = "";
 
   switch (variant) {

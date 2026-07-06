@@ -4,7 +4,11 @@ import { Button } from "./components/typography/Button";
 import { useContext } from "react";
 import { QuotesContext } from "./QuotesContext";
 
-const QuoteText = ({ children }) => {
+interface QuoteTextProps {
+  children: React.ReactNode;
+}
+
+const QuoteText = ({ children }: QuoteTextProps) => {
   return (
     <p className="text-2xl font-serif font-medium text-slate-800 italic mb-4 text-center leading-relaxed">
       "{children}"
@@ -13,6 +17,16 @@ const QuoteText = ({ children }) => {
 };
 
 export default function Home() {
+  const context = useContext(QuotesContext);
+
+  if (!context) {
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <p className="text-red-500">QuotesContext not found!</p>
+      </div>
+    );
+  }
+
   const {
     quotes,
     quoteIndex,
@@ -20,7 +34,7 @@ export default function Home() {
     handleLikeQuote,
     handleUnlikeQuote,
     isMounted,
-  } = useContext(QuotesContext);
+  } = context;
 
   if (!isMounted) return null;
 
@@ -40,21 +54,17 @@ export default function Home() {
 
   return (
     <main className="min-h-[calc(100vh-64px)] flex items-center justify-center bg-slate-200 p-4">
-      
-      
       <section className="card w-full max-w-lg bg-white shadow-2xl border border-slate-100 rounded-2xl">
         <div className="card-body p-8 flex flex-col justify-between">
-          
-          
           <div className="flex justify-between items-center mb-6">
             <span className="badge badge-primary badge-outline font-semibold gap-1">
               ✨ Word of the day
             </span>
-            
+
             <div className="flex items-center gap-2 bg-slate-100 rounded-full px-3 py-1 shadow-sm">
-              <button 
+              <button
                 className="btn btn-circle btn-xs btn-ghost hover:bg-red-100"
-                onClick={handleUnlikeQuote}
+                onClick={() => handleUnlikeQuote()} 
                 title="Undo Like"
               >
                 👎
@@ -64,7 +74,7 @@ export default function Home() {
                 {likedBy || 0}
               </span>
 
-              <button 
+              <button
                 className="btn btn-circle btn-xs btn-ghost hover:bg-green-100"
                 onClick={handleLikeQuote}
                 title="Like"
@@ -74,26 +84,23 @@ export default function Home() {
             </div>
           </div>
 
-          
           <div className="my-4">
             <QuoteText>{quote}</QuoteText>
             <div className="flex justify-end mt-2">
               <span className="text-sm font-semibold text-slate-500 tracking-wider">
-                — {author || "Bilinmiyor"}
+                — {author || "Unknown"}
               </span>
             </div>
           </div>
 
-          
           <div className="card-actions mt-8">
-            <button 
+            <button
               className="btn btn-primary btn-block shadow-md text-white tracking-wide normal-case"
               onClick={handleQuoteIndexUpdate}
             >
               Next Quote ➜
             </button>
           </div>
-
         </div>
       </section>
     </main>

@@ -1,10 +1,20 @@
 "use client";
 
 import { useContext } from "react";
-import { QuotesContext } from "@/app/QuotesContext";
+import { QuotesContext } from "../../../QuotesContext";
 
 export default function LikedQuotesPage() {
-  const { quotes, handleUnlikeQuote, isMounted } = useContext(QuotesContext);
+  const context = useContext(QuotesContext);
+
+  if (!context) {
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <p className="text-red-500">QuotesContext not found!</p>
+      </div>
+    );
+  }
+
+  const { quotes, handleUnlikeQuote, isMounted } = context;
 
   if (!isMounted) return null;
 
