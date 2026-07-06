@@ -1,15 +1,46 @@
 "use client";
 
-import { createContext, useState, useEffect } from "react";
+import {
+  createContext,
+  useState,
+  useEffect,
+  ReactNode,
+  Dispatch,
+  SetStateAction,
+} from "react";
 import { quotes as initialQuotesData } from "./quotes";
 import { getRandomNumber } from "./utils/helper-functions";
 
-export const QuotesContext = createContext({});
+interface Quote {
+  quote: string;
+  author: string;
+  likedBy?: number;
+}
 
-export function QuotesContextProvider({ children }) {
-  const [quoteIndex, setQuoteIndex] = useState(0);
-  const [quotes, setQuotes] = useState(initialQuotesData);
-  const [isMounted, setIsMounted] = useState(false);
+interface QuotesContextType {
+  quotes: Quote[];
+  setQuotes: Dispatch<SetStateAction<Quote[]>>;
+  quoteIndex: number;
+  handleQuoteIndexUpdate: () => void;
+  handleLikeQuote: () => void;
+  handleUnlikeQuote: (quoteText?: string) => void;
+  isMounted: boolean;
+}
+
+export const QuotesContext = createContext<QuotesContextType | undefined>(
+  undefined,
+);
+
+interface QuotesContextProviderProps {
+  children: ReactNode;
+}
+
+export function QuotesContextProvider({
+  children,
+}: QuotesContextProviderProps) {
+  const [quoteIndex, setQuoteIndex] = useState<number>(0);
+  const [quotes, setQuotes] = useState<Quote[]>(initialQuotesData);
+  const [isMounted, setIsMounted] = useState<boolean>(false);
 
   useEffect(() => {
     setIsMounted(true);
@@ -35,7 +66,7 @@ export function QuotesContextProvider({ children }) {
     );
   }
 
-  function handleUnlikeQuote(quoteText) {
+  function handleUnlikeQuote(quoteText?: string) {
     setQuotes((prevQuotes) =>
       prevQuotes.map((quote, index) => {
         const isTargetQuote = quoteText
@@ -51,7 +82,7 @@ export function QuotesContextProvider({ children }) {
     );
   }
 
-  const value = {
+  const value: QuotesContextType = {
     quotes,
     setQuotes,
     quoteIndex,
